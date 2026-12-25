@@ -67,7 +67,7 @@ posts.forEach((p,i)=>{
 })
 page('/about/','关于','关于',`<section class="inner narrow"><h1>关于我</h1><div class="prose">
 <p>你好，我是 Simon Luo。${intro}</p><p>我喜欢把自己碰上的麻烦写成小工具。比如人在外面，想让家里的 Mac 跑一张图，又不想一直守着它。后来我写了${link(github+'/xiaoluo-room','小罗的房间')}，让两台机器分工，图画完了就发到飞书。</p>
-<p>另一个花了不少时间的项目是${link('/suishiji/','《岁时纪》')}。故事从一座等不到春雷的村子开始。你可以去翻翻人物画，也可以直接${link('/suishiji/bridge.html','上桥打一场')}。</p>
+<p>另一个花了不少时间的项目是${link('/suishiji/','《岁时纪》')}。我把人物、岁龙和场景画收进了${link('/suishiji/#art','原画集')}，也留了一页${link('/suishiji/#cg','角色短片')}。</p>
 <p>写得长一点的东西放在${link('/blog/','博客')}。工作和日常的碎片，也会发在${link(xhs,'小红书 @simon的游戏人生')}。</p>
 <p>${link('mailto:'+email,email)}</p></div>${socials}</section>`)
 fs.writeFileSync('assets/search.json',JSON.stringify(searchData)+'\n')

@@ -10,7 +10,7 @@ export const notes=[
   '离职&蹭住在朋友家的日子'
 ]
 export const projects=[
-  ['suishiji','岁时纪','游戏','二十四条龙，各驮一个节气。来石梁渡试试身手。','spring'],
+  ['suishiji','岁时纪','游戏','游戏美术设定集，收录 36 幅原画和 16 支角色 CG。','spring'],
   ['xiaoluo-room','小罗的房间','工具','让 Mac 和服务器接力干活，把结果送到飞书。','room'],
   ['Shepherd','Shepherd','工具','在一个地方管理多台机器上的 llama.cpp 模型。','shepherd'],
   ['WithAgent','WithAgent','工具','让两个智能体分工写代码和做审查，共用一份工作记录。'],
