@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Astro 构建高性能静态网站的最佳实践 · Simon Luo</title>
+<meta name="description" content="用 Astro 构建高性能静态网站的最佳实践 · 技术、Astro、TypeScript"><link rel="canonical" href="https://simonxluo.github.io/blog/astro-ssg-build-guide/">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<meta property="og:image" content="https://simonxluo.github.io/assets/desk.webp">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="/assets/main.css"><script defer src="/assets/app.js"></script>
+</head><body>
+<header><div class="wrap top"><a class="brand" href="/"><img src="/assets/mark.svg" width="32" height="32" alt="">Simon Luo</a>
+<nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/projects/">项目</a><a href="/blog/" aria-current="page">文章</a><a href="/#notes">小红书</a><a href="/about/">关于</a></nav>
+<div class="tools"><button id="find" aria-label="搜索" title="搜索 (⌘ K)"><svg class="ico search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.6 16.6 4.6 4.6"/></svg></button><button id="theme" aria-label="切换夜间模式"><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21.1 13.4A9.3 9.3 0 0 1 10.6 2.9 9.2 9.2 0 1 0 21.1 13.4Z"/></svg><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="ico menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+</div></header>
+<main class="wrap"><article class="inner narrow"><a class="more" href="/blog/"><svg class="ico back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5l6-6m-6 6 6 6"/></svg>全部文章</a><h1>用 Astro 构建高性能静态网站的最佳实践</h1><div class="meta">2026-03-20　 ·　技术 / Astro / TypeScript</div>
+ <div class="prose"><h2>为什么选择 Astro？</h2>
+<p>在众多静态站点生成器中，Astro 以其独特的设计理念脱颖而出。它默认不发送 JavaScript 到客户端，这意味着页面加载速度极快。</p>
+<h3>核心优势</h3>
+<ol>
+<li><strong>零 JS 默认策略</strong> — Astro 默认输出纯 HTML，只在需要时才加载 JavaScript</li>
+<li><strong>内容优先</strong> — 内置 Markdown/MDX 支持，适合博客和文档站点</li>
+<li><strong>框架无关</strong> — 支持混合使用 React、Vue、Svelte 等组件</li>
+</ol>
+<h3>性能优化建议</h3>
+<pre><code>// astro.config.mjs
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  build: {
+    inlineStylesheets: 'auto',
+  },
+  compressHTML: true,
+});</code></pre>
+<h3>图片优化</h3>
+<p>Astro 内置了 <code>&lt;Image /&gt;</code> 组件，自动处理图片格式转换和尺寸调整：</p>
+<pre><code>---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.jpg';
+---
+&lt;Image src={heroImage} alt=&quot;Hero image&quot; width={800} height={400} /&gt;</code></pre>
+<h3>总结</h3>
+<p>如果你的项目以内容为核心，Astro 是目前最好的选择之一。它在保持开发体验的同时，为用户提供了极致的性能体验。</p></div>
+ <div class="next"><a class="" href="/blog/go-api-design-patterns/">下一篇　Go 语言 RESTful API 设计模式与实战<svg class="ico go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="" href="https://simonluo.site/blog/astro-ssg-build-guide/" target="_blank" rel="noopener noreferrer">原文<svg class="ico out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></article></main>
+<footer class="wrap"><span>© Simon Luo</span><div><a class="" href="https://github.com/simonxluo" target="_blank" rel="noopener noreferrer">GitHub</a><a class="" href="https://xhslink.com/o/8IyODSlGmVV" target="_blank" rel="noopener noreferrer">小红书</a><a class="" href="mailto:simonxluo@foxmail.com">邮件</a></div></footer>
+<dialog aria-label="站内搜索"><form method="dialog"><svg class="ico search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.6"/><path d="m16.6 16.6 4.6 4.6"/></svg><input aria-label="关键词" placeholder="搜索文章、项目、小红书笔记" type="search" autocomplete="off"><button aria-label="关闭搜索"><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><div id="results"></div></dialog>
+<div id="status" role="status"></div>
+</body></html>
