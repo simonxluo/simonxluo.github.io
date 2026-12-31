@@ -1,7 +1,7 @@
 // Generated as /sw.js by _src/build.mjs. Limit the site-wide registration to blog URLs.
 'use strict'
 const prefix = 'simon-blog-'
-const version = prefix + '80e96f7877d8'
+const version = prefix + 'a0ba97396a01'
 const allowed = new Set([
   "/",
   "/projects/",
