@@ -99,7 +99,7 @@ posts.forEach((p,i)=>{
 })
 page('/about/','关于','关于',`<section class="inner narrow"><h1>关于我</h1><div class="prose">
 <p>你好，我是 Simon Luo。${intro}</p>
-<p>我做了一部三十秒的武侠短片${link('/jiaochang-biwu-liuqing/?v=9.4','《破势》')}。从柳青雨中拔剑，到师姐妹最后一招相持，我把动作设计写在了${link('/jiaochang-biwu-liuqing/review.html?v=9.4','分镜手记')}里。</p>
+<p>我做了一部三十秒的武侠短片${link('/jiaochang-biwu-liuqing/?v=9.5','《破势》')}。从柳青雨中拔剑，到师姐妹最后一招相持，我把动作设计写在了${link('/jiaochang-biwu-liuqing/review.html?v=9.5','分镜手记')}里。</p>
 <p>我还在做一款节气主题的游戏${link('/suishiji/','《岁时纪》')}。我把人物、岁龙和场景画收进了${link('/suishiji/#art','原画集')}，也留了一页${link('/suishiji/#cg','角色短片')}。</p>
 <p>写得长一点的东西放在${link('/blog/','博客')}。工作和日常的碎片，也会发在${link(xhs,'小红书 @simon的游戏人生')}。</p>
 <p>${link('mailto:'+email,email)}</p></div>${socials}</section>`)

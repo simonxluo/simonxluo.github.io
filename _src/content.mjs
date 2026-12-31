@@ -22,4 +22,4 @@ export const projects=[
   ['dsh-myinfo','MyInfo','插件','在本地整理工作经历、人际关系和生活笔记。'],
   ['AiGarage','AiGarage','实验','尝试用 vLLM 和 SGLang 运行模型，搭建智能体。'],
   ['moss-krea2-4k','MOSS → Krea 4K','工具','把起稿、细化和四倍放大串在一个本地脚本里。']
-].map(([slug,title,tag,description,image])=>({slug,title,tag,description,image,url:slug==='jiaochang-biwu-liuqing'?'/'+slug+'/?v=9.4':slug==='suishiji'?'/'+slug+'/':github+'/'+slug}))
+].map(([slug,title,tag,description,image])=>({slug,title,tag,description,image,url:slug==='jiaochang-biwu-liuqing'?'/'+slug+'/?v=9.5':slug==='suishiji'?'/'+slug+'/':github+'/'+slug}))
