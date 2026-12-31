@@ -11,7 +11,7 @@ export const notes=[
 ]
 export const projects=[
   ['suishiji','岁时纪','游戏','游戏美术设定集，收录 36 幅原画和 16 支角色 CG。','spring.webp'],
-  ['jiaochang-biwu-liuqing','校场比武 · 借势','短片','三十秒雨中剑枪对决，附分镜手记与逐帧对照。','jieshi.jpg'],
+  ['jiaochang-biwu-liuqing','校场比武 · 破势','短片','三十秒雨中剑枪对决，附分镜手记与逐帧对照。','poshi.jpg'],
   ['Shepherd','Shepherd','工具','在一个地方管理多台机器上的 llama.cpp 模型。','shepherd.webp'],
   ['WithAgent','WithAgent','工具','让两个智能体分工写代码和做审查，共用一份工作记录。'],
   ['dsh-az8','AZ8 Studio','插件','在 DeepSeek Harness 对话里先看报价，再生成图片和视频。'],
@@ -22,4 +22,4 @@ export const projects=[
   ['dsh-myinfo','MyInfo','插件','在本地整理工作经历、人际关系和生活笔记。'],
   ['AiGarage','AiGarage','实验','尝试用 vLLM 和 SGLang 运行模型，搭建智能体。'],
   ['moss-krea2-4k','MOSS → Krea 4K','工具','把起稿、细化和四倍放大串在一个本地脚本里。']
-].map(([slug,title,tag,description,image])=>({slug,title,tag,description,image,url:['suishiji','jiaochang-biwu-liuqing'].includes(slug)?'/'+slug+'/':github+'/'+slug}))
+].map(([slug,title,tag,description,image])=>({slug,title,tag,description,image,url:slug==='jiaochang-biwu-liuqing'?'/'+slug+'/?v=9.1':slug==='suishiji'?'/'+slug+'/':github+'/'+slug}))
