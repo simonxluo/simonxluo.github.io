@@ -35,7 +35,15 @@ for(const b of document.querySelectorAll('[data-copy]')){
  }
 }
 const dialog=$('dialog'),q=dialog.querySelector('input'),list=$('#results')
-let index
+let index, loading
+const indexUrl=document.currentScript.dataset.search
+function loadSearch(){
+ if(!loading)loading=fetch(indexUrl).then(res=>{
+  if(!res.ok)throw Error()
+  return res.json()
+ }).catch(err=>{loading=null;throw err})
+ return loading
+}
 function render(){
  const text=q.value.trim().toLowerCase()
  list.replaceChildren()
@@ -59,9 +67,7 @@ async function find(){
  if(!index){
   list.innerHTML='<p>正在读取索引…</p>'
   try{
-   const res=await fetch('/assets/search.json')
-   if(!res.ok)throw Error()
-   index=await res.json()
+   index=await loadSearch()
   }catch{list.innerHTML='<p>暂时无法搜索。请稍后重新打开搜索框。</p>';return}
  }
  render()
@@ -80,3 +86,47 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){menu(false);$('details')?.removeAttribute('open')}
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dialog.open)find()}
 })
+
+const connection = navigator.connection
+const canPrefetch = () => !document.hidden && !connection?.saveData && !/^(slow-)?[23]g$/.test(connection?.effectiveType)
+if ('serviceWorker' in navigator && window.isSecureContext) {
+ navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(async () => {
+  const registration = await navigator.serviceWorker.ready
+  if (registration.scope !== location.origin + '/') return
+  // Reuse the HTTP cache for the first visit, before the new worker took control.
+  const prime = () => {
+   const used = performance.getEntriesByType('resource').map(e=>e.name)
+    .filter(url=>url.startsWith(location.origin+'/assets/'))
+   registration.active?.postMessage({type:'blog-prime',urls:[location.href,...used]})
+  }
+  if(document.readyState==='complete') prime()
+  else window.addEventListener('load',prime,{once:true})
+ }).catch(()=>{})
+}
+
+// Prefetch one likely next page, plus links the reader actually focuses or hovers.
+const warmed = new Set()
+function prefetch(link){
+ if(!canPrefetch() || !link || link.origin!==location.origin || link.pathname===location.pathname) return
+ if(!/^\/(?:blog\/.*|projects\/|about\/)?$/.test(link.pathname) || warmed.has(link.href) || warmed.size>=5)return
+ warmed.add(link.href)
+ fetch(link.href,{priority:'low'}).catch(()=>warmed.delete(link.href))
+}
+let intent
+document.addEventListener('pointerover',event=>{
+ clearTimeout(intent)
+ const link=event.target.closest('a[href]')
+ if(link)intent=setTimeout(()=>prefetch(link),120)
+})
+document.addEventListener('pointerout',()=>clearTimeout(intent))
+document.addEventListener('focusin',event=>prefetch(event.target.closest('a[href]')))
+for(const type of ['pointerenter','focus']){
+ $('#find').addEventListener(type,()=>{if(canPrefetch())loadSearch().catch(()=>{})})
+}
+const nextPage=$('.pagination [rel="next"],.next a:first-child')
+if(nextPage && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){prefetch(nextPage);observer.disconnect()}
+ },{rootMargin:'250px'})
+ observer.observe(nextPage)
+}

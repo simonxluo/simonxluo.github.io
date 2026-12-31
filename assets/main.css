@@ -78,8 +78,8 @@ footer div{gap:22px}
 .narrow{max-width:760px;margin:auto}
 .listing{margin-top:52px}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:23px}
-.filters button{font-size:14px;border:1px solid var(--line);border-radius:22px;padding:6px 15px;color:var(--soft)}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters :is(button,a){font-size:14px;border:1px solid var(--line);border-radius:22px;padding:6px 15px;color:var(--soft)}
+.filters button[aria-pressed=true],.filters a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .project{padding:20px 0}
 .project b{font-size:19px}
 .project span{margin-left:auto;white-space:nowrap;font-size:14px;color:var(--soft)}
@@ -143,3 +143,8 @@ dialog input{outline:none;flex:1;min-width:0;color:inherit}
  .tools button{width:37px}.intro h1{font-size:7.7vw}.intro p{font-size:14px}.socials{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin:32px auto 0;font-size:14px;flex-wrap:wrap}
+.pagination a{display:inline-grid;place-items:center;min-width:40px;min-height:40px;padding:5px 10px;border-radius:20px}
+.pagination a[aria-current]{background:var(--ink);color:var(--paper)}
+.pagination a[rel]{color:var(--link);font-weight:500}
